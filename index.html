@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YONE - Bug WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            background: rgba(25, 25, 35, 0.95);
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            text-align: center;
+        }
+        
+        .login-container h2 {
+            margin-bottom: 30px;
+            color: #00c6ff;
+            font-size: 28px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #00c6ff;
+            box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.2);
+        }
+        
+        .login-btn {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: #ff4d4d;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        /* Main Content (hidden by default) */
+        .main-container {
+            display: none;
+            background: rgba(25, 25, 35, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+        
+        .team-banner {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #00c6ff;
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.3);
+        }
+        
+        .team-logo {
+            max-width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+        
+        .team-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00c6ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+        }
+        
+        .team-tagline {
+            font-size: 16px;
+            color: #ffcc00;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .user-info h3 {
+            color: #00c6ff;
+            margin-bottom: 5px;
+        }
+        
+        .user-info .role {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .user-info .exp {
+            color: #4cd964;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .section-title {
+            color: #00c6ff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .bug-group {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            color: #ff4d4d;
+            border: 1px solid #444;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .select-bug {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            border: 1px dashed #444;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .select-bug:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #00c6ff;
+        }
+        
+        .bug-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .bug-option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .bug-option:hover {
+            background: rgba(0, 198, 255, 0.2);
+            border-color: #00c6ff;
+        }
+        
+        .crash-section {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Add Sender Section */
+        .add-sender-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .add-sender-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        .add-sender-btn {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .senders-list {
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .sender-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #333;
+        }
+        
+        .sender-info {
+            flex: 1;
+        }
+        
+        .sender-name {
+            font-weight: bold;
+            color: #00c6ff;
+        }
+        
+        .sender-number {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .delete-sender {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Pairing Code Section */
+        .pairing-code-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .pairing-code-display {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #ffcc00;
+            border: 2px solid #ffcc00;
+            font-family: monospace;
+        }
+        
+        .generate-code-btn {
+            background: linear-gradient(to right, #ff9500, #ff5e3a);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .copy-code-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            border: 1px solid #444;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .copy-code-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        
+        .attack-btn {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+            letter-spacing: 1px;
+        }
+        
+        .attack-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            border: 1px solid #444;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #333;
+        }
+        
+        /* Scrollbar Styling */
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .content::-webkit-scrollbar-thumb {
+            background: #00c6ff;
+            border-radius: 10px;
+        }
+        
+        .senders-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .senders-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .senders-list::-webkit-scrollbar-thumb {
+            background: #4cd964;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .login-container, .main-container {
+                padding: 20px;
+            }
+            
+            .team-name {
+                font-size: 20px;
+            }
+            
+            .team-tagline {
+                font-size: 14px;
+            }
+            
+            .team-logo {
+                height: 100px;
+            }
+            
+            .add-sender-form {
+                flex-direction: column;
+            }
+            
+            .pairing-code-container {
+                flex-direction: column;
+            }
+            
+            .pairing-code-display {
+                font-size: 18px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="container">
+        <div class="login-container" id="loginScreen">
+            <h2><i class="fas fa-lock"></i> YONE Bug System</h2>
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+            <div class="input-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            <button class="login-btn" id="loginBtn">LOGIN</button>
+            <div class="error-message" id="errorMessage">Username atau password salah!</div>
+        </div>
+        
+        <!-- Main Content (Hidden Initially) -->
+        <div class="main-container" id="mainContent">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+            
+            <div class="header">
+                <!-- Team Banner dengan Gambar -->
+                <div class="team-banner">
+                    <!-- Gambar akan ditampilkan di sini -->
+                    <div id="imageContainer">
+                        <!-- Gambar akan dimuat secara dinamis -->
+                    </div>
+                    <div class="team-name">PTITEAMTASTE</div>
+                    <div class="team-tagline">★ALWAYSDiLZX</div>
+                </div>
+                
+                <h1>Hai, Yone</h1>
+                <div class="user-info">
+                    <h3>YONE</h3>
+                    <div class="role">Role: OWNER · Exp: 2026-05-03</div>
+                    <div class="exp"><i class="fas fa-shield-alt"></i> Status: Active</div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-bug"></i> BUG NOMOR
+                    </div>
+                    <div class="bug-group">BUG GROUP</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-crosshairs"></i> NOMOR TARGET
+                    </div>
+                    <input type="text" class="input-field" placeholder="Contoh: +62xxxxxxxxxxx" id="targetNumber">
+                </div>
+                
+                <!-- Add Sender Section -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user-plus"></i> ADD SENDER
+                    </div>
+                    <div class="add-sender-form">
+                        <input type="text" id="senderName" placeholder="Nama Sender">
+                        <input type="text" id="senderNumber" placeholder="Nomor (contoh: +62xxx)">
+                        <button class="add-sender-btn" id="addSenderBtn">Add</button>
+                    </div>
+                    <div class="senders-list" id="sendersList">
+                        <!-- Daftar sender akan ditampilkan di sini -->
+                    </div>
+                </div>
+                
+                <!-- Pairing Code Section -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-link"></i> PAIRING CODE (OTOMATIS)
+                    </div>
+                    <div class="pairing-code-container">
+                        <div class="pairing-code-display" id="pairingCodeDisplay">
+                            Klik Generate
+                        </div>
+                        <button class="generate-code-btn" id="generateCodeBtn">
+                            <i class="fas fa-sync-alt"></i> Generate
+                        </button>
+                    </div>
+                    <button class="copy-code-btn" id="copyCodeBtn">
+                        <i class="fas fa-copy"></i> Salin Kode
+                    </button>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-code-branch"></i> PILIH BUG
+                    </div>
+                    <div class="select-bug" id="selectBugBtn">Klik untuk memilih bug</div>
+                    <div class="bug-options" id="bugOptions">
+                        <div class="bug-option" data-bug="crash">Crash WhatsApp</div>
+                        <div class="bug-option" data-bug="spam">Spam Message</div>
+                        <div class="bug-option" data-bug="block">Block Account</div>
+                        <div class="bug-option" data-bug="data">Data Extraction</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-bolt"></i> CRASH WHATSAPP
+                    </div>
+                    <div class="crash-section">
+                        <i class="fas fa-exclamation-triangle"></i> READY TO CRASH
+                    </div>
+                </div>
+                
+                <button class="attack-btn" id="attackBtn">
+                    <i class="fas fa-rocket"></i> SEND BUG ATTACK
+                </button>
+            </div>
+            
+            <div class="footer">
+                &copy; 2023 YONE Bug System · For Educational Purposes Only
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login credentials
+        const correctUsername = "dilzz";
+        const correctPassword = "2121";
+        
+        // DOM Elements
+        const loginScreen = document.getElementById('loginScreen');
+        const mainContent = document.getElementById('mainContent');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+        const attackBtn = document.getElementById('attackBtn');
+        const selectBugBtn = document.getElementById('selectBugBtn');
+        const bugOptions = document.getElementById('bugOptions');
+        const imageContainer = document.getElementById('imageContainer');
+        const targetNumber = document.getElementById('targetNumber');
+        
+        // Add Sender Elements
+        const senderNameInput = document.getElementById('senderName');
+        const senderNumberInput = document.getElementById('senderNumber');
+        const addSenderBtn = document.getElementById('addSenderBtn');
+        const sendersList = document.getElementById('sendersList');
+        
+        // Pairing Code Elements
+        const pairingCodeDisplay = document.getElementById('pairingCodeDisplay');
+        const generateCodeBtn = document.getElementById('generateCodeBtn');
+        const copyCodeBtn = document.getElementById('copyCodeBtn');
+        
+        // Data storage
+        let senders = JSON.parse(localStorage.getItem('yoneSenders')) || [];
+        let pairingCode = localStorage.getItem('yonePairingCode') || '';
+        
+        // Generate random pairing code
+        function generatePairingCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+        
+        // Load image (menggunakan placeholder karena gambar tidak disediakan)
+        function loadTeamImage() {
+            const img = document.createElement('img');
+            img.src = 'https://via.placeholder.com/300x120/0f2027/00c6ff?text=PTITEAMTASTE\n★ALWAYSDiLZX';
+            img.alt = 'PTITEAMTASTE Team Banner';
+            img.className = 'team-logo';
+            img.onerror = function() {
+                imageContainer.innerHTML = '<div style="color: #00c6ff; font-size: 20px; padding: 20px; border: 2px dashed #00c6ff; border-radius: 10px;">PTITEAMTASTE<br>★ALWAYSDiLZX</div>';
+            };
+            imageContainer.appendChild(img);
+        }
+        
+        // Load senders from localStorage
+        function loadSenders() {
+            sendersList.innerHTML = '';
+            
+            if (senders.length === 0) {
+                sendersList.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">Belum ada sender ditambahkan</div>';
+                return;
+            }
+            
+            senders.forEach((sender, index) => {
+                const senderItem = document.createElement('div');
+                senderItem.className = 'sender-item';
+                senderItem.innerHTML = `
+                    <div class="sender-info">
+                        <div class="sender-name">${sender.name}</div>
+                        <div class="sender-number">${sender.number}</div>
+                    </div>
+                    <button class="delete-sender" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                sendersList.appendChild(senderItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-sender').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteSender(index);
+                });
+            });
+        }
+        
+        // Add new sender
+        function addSender() {
+            const name = senderNameInput.value.trim();
+            const number = senderNumberInput.value.trim();
+            
+            if (!name || !number) {
+                alert('Harap isi nama dan nomor sender!');
+                return;
+            }
+            
+            // Validate phone number format
+            if (!number.match(/^\+62\d{9,12}$/)) {
+                alert('Format nomor tidak valid! Harus diawali +62 dan diikuti 9-12 digit angka.');
+                return;
+            }
+            
+            // Check if number already exists
+            if (senders.some(sender => sender.number === number)) {
+                alert('Nomor sender sudah ada!');
+                return;
+            }
+            
+            const newSender = {
+                name: name,
+                number: number,
+                date: new Date().toLocaleDateString('id-ID')
+            };
+            
+            senders.push(newSender);
+            localStorage.setItem('yoneSenders', JSON.stringify(senders));
+            
+            // Clear inputs
+            senderNameInput.value = '';
+            senderNumberInput.value = '';
+            
+            // Reload senders list
+            loadSenders();
+            
+            // Show success message
+            alert(`Sender "${name}" berhasil ditambahkan!`);
+        }
+        
+        // Delete sender
+        function deleteSender(index) {
+            if (confirm(`Hapus sender "${senders[index].name}"?`)) {
+                senders.splice(index, 1);
+                localStorage.setItem('yoneSenders', JSON.stringify(senders));
+                loadSenders();
+            }
+        }
+        
+        // Initialize pairing code
+        function initPairingCode() {
+            if (!pairingCode) {
+                pairingCode = generatePairingCode();
+                localStorage.setItem('yonePairingCode', pairingCode);
+            }
+            pairingCodeDisplay.textContent = pairingCode;
+        }
+        
+        // Generate new pairing code
+        function generateNewPairingCode() {
+            pairingCode = generatePairingCode();
+            localStorage.setItem('yonePairingCode', pairingCode);
+            pairingCodeDisplay.textContent = pairingCode;
+            
+            // Visual feedback
+            pairingCodeDisplay.style.transform = 'scale(1.1)';
+            pairingCodeDisplay.style.boxShadow = '0 0 20px rgba(255, 204, 0, 0.5)';
+            setTimeout(() => {
+                pairingCodeDisplay.style.transform = 'scale(1)';
+                pairingCodeDisplay.style.boxShadow = 'none';
+            }, 300);
+            
+            alert(`Kode Pairing Baru: ${pairingCode}\n\nKode telah disimpan otomatis.`);
+        }
+        
+        // Copy pairing code to clipboard
+        function copyPairingCode() {
+            navigator.clipboard.writeText(pairingCode)
+                .then(() => {
+                    // Visual feedback
+                    const originalText = copyCodeBtn.innerHTML;
+                    copyCodeBtn.innerHTML = '<i class="fas fa-check"></i> Kode Disalin!';
+                    copyCodeBtn.style.background = 'linear-gradient(to right, #4cd964, #5ac8fa)';
+                    
+                    setTimeout(() => {
+                        copyCodeBtn.innerHTML = originalText;
+                        copyCodeBtn.style.background = 'rgba(255, 255, 255, 0.1)';
+                    }, 2000);
+                })
+                .catch(err => {
+                    alert('Gagal menyalin kode: ' + err);
+                });
+        }
+        
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('yoneLoggedIn');
+            if (isLoggedIn === 'true') {
+                showMainContent();
+            }
+            loadTeamImage();
+            loadSenders();
+            initPairingCode();
+        });
+        
+        // Login functionality
+        loginBtn.addEventListener('click', function() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (username === correctUsername && password === correctPassword) {
+                localStorage.setItem('yoneLoggedIn', 'true');
+                showMainContent();
+            } else {
+                errorMessage.style.display = 'block';
+                loginScreen.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    loginScreen.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        // Allow pressing Enter to login
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('yoneLoggedIn');
+            showLoginScreen();
+        });
+        
+        // Add sender functionality
+        addSenderBtn.addEventListener('click', addSender);
+        
+        // Allow pressing Enter in sender form
+        senderNumberInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addSender();
+            }
+        });
+        
+        // Generate pairing code functionality
+        generateCodeBtn.addEventListener('click', generateNewPairingCode);
+        
+        // Copy pairing code functionality
+        copyCodeBtn.addEventListener('click', copyPairingCode);
+        
+        // Select bug functionality
+        selectBugBtn.addEventListener('click', function() {
+            if (bugOptions.style.display === 'flex') {
+                bugOptions.style.display = 'none';
+                selectBugBtn.innerHTML = 'Klik untuk memilih bug';
+            } else {
+                bugOptions.style.display = 'flex';
+                selectBugBtn.innerHTML = 'Sembunyikan pilihan bug';
+            }
+        });
+        
+        // Bug option selection
+        document.querySelectorAll('.bug-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const bugType = this.getAttribute('data-bug');
+                const bugNames = {
+                    'crash': 'Crash WhatsApp',
+                    'spam': 'Spam Message',
+                    'block': 'Block Account',
+                    'data': 'Data Extraction'
+                };
+                
+                selectBugBtn.innerHTML = `Bug Terpilih: ${bugNames[bugType]}`;
+                bugOptions.style.display = 'none';
+            });
+        });
+        
+        // Attack button functionality
+        attackBtn.addEventListener('click', function() {
+            // Get the phone number
+            const phoneNumber = targetNumber.value.trim();
+            
+            if (!phoneNumber || phoneNumber === '') {
+                alert('Harap masukkan nomor target terlebih dahulu!');
+                targetNumber.focus();
+                return;
+            }
+            
+            // Validate phone number format
+            if (!phoneNumber.match(/^\+62\d{9,12}$/)) {
+                alert('Format nomor tidak valid! Harus diawali +62 dan diikuti 9-12 digit angka.');
+                targetNumber.focus();
+                return;
+            }
+            
+            // Get selected bug
+            const selectedBugText = selectBugBtn.textContent;
+            if (selectedBugText === 'Klik untuk memilih bug' || selectedBugText === 'Sembunyikan pilihan bug') {
+                alert('Harap pilih jenis bug terlebih dahulu!');
+                selectBugBtn.click();
+                return;
+            }
+            
+            // Check if any senders available
+            if (senders.length === 0) {
+                alert('Harap tambahkan minimal 1 sender terlebih dahulu!');
+                senderNameInput.focus();
+                return;
+            }
+            
+            // Randomly select a sender
+            const randomSender = senders[Math.floor(Math.random() * senders.length)];
+            
+            // Confirmation
+            const confirmAttack = confirm(`ANDA AKAN MENYERANG:
+            
+Target: ${phoneNumber}
+Bug: ${selectedBugText}
+Sender: ${randomSender.name} (${randomSender.number})
+Pairing Code: ${pairingCode}
+
+Lanjutkan?`);
+            
+            if (!confirmAttack) return;
+            
+            // Change button text and disable
+            attackBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ATTACKING...';
+            attackBtn.disabled = true;
+            
+            // Simulate attack process
+            setTimeout(() => {
+                attackBtn.innerHTML = '<i class="fas fa-check"></i> ATTACK SENT!';
+                attackBtn.style.background = 'linear-gradient(to right, #4cd964, #5ac8fa)';
+                
+                // Show success message
+                alert(`✅ ATTACK BERHASIL DIKIRIM!
+
+📞 Target: ${phoneNumber}
+🐛 Bug: ${selectedBugText}
+👤 Sender: ${randomSender.name}
+🔑 Pairing Code: ${pairingCode}
+⏱ Status: Attack sedang diproses...
+
+Target akan terpengaruh dalam 1-3 menit.`);
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    attackBtn.innerHTML = '<i class="fas fa-rocket"></i> SEND BUG ATTACK';
+                    attackBtn.disabled = false;
+                    attackBtn.style.background = 'linear-gradient(to right, #ff416c, #ff4b2b)';
+                }, 3000);
+            }, 2000);
+        });
+        
+        // Show main content
+        function showMainContent() {
+            loginScreen.style.display = 'none';
+            mainContent.style.display = 'block';
+            errorMessage.style.display = 'none';
+            passwordInput.value = '';
+        }
+        
+        // Show login screen
+        function showLoginScreen() {
+            loginScreen.style.display = 'block';
+            mainContent.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.focus();
+        }
+        
+        // Add shake animation for error
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% {transform: translateX(0);}
+                10%, 30%, 50%, 70%, 90% {transform: translateX(-5px);}
+                20%, 40%, 60%, 80% {transform: translateX(5px);}
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
